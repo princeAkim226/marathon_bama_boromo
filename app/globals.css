@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f4f8;
+  --foreground: #1a2332;
+  --marathon-primary: #1b6b3a;
+  --marathon-primary-dark: #145a2e;
+  --marathon-accent: #c8960c;
+  --marathon-purple: #673ab7;
+  --marathon-card: #ffffff;
+  --marathon-muted: #64748b;
+  --marathon-border: #e2e8f0;
+  --marathon-ring: #1b6b3a33;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-marathon-primary: var(--marathon-primary);
+  --color-marathon-primary-dark: var(--marathon-primary-dark);
+  --color-marathon-accent: var(--marathon-accent);
+  --color-marathon-purple: var(--marathon-purple);
+  --color-marathon-card: var(--marathon-card);
+  --color-marathon-muted: var(--marathon-muted);
+  --color-marathon-border: var(--marathon-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light only;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #1a2332;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Contraste forcé — évite le mode sombre forcé d'Opera / navigateurs */
+.marathon-form-surface,
+.marathon-form-surface input,
+.marathon-form-surface textarea,
+.marathon-form-surface select,
+.marathon-form-surface button,
+.marathon-form-surface label,
+.marathon-form-surface legend,
+.marathon-form-surface p,
+.marathon-form-surface h1,
+.marathon-form-surface h2,
+.marathon-form-surface span {
+  color: #1a2332;
+  -webkit-text-fill-color: #1a2332;
+}
+
+.marathon-form-surface input::placeholder,
+.marathon-form-surface textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+  -webkit-text-fill-color: #64748b;
+}
+
+.marathon-form-surface .text-marathon-muted {
+  color: #64748b;
+  -webkit-text-fill-color: #64748b;
+}
+
+.marathon-form-surface .text-marathon-primary {
+  color: #1b6b3a;
+  -webkit-text-fill-color: #1b6b3a;
+}
+
+.marathon-form-surface input[type="radio"],
+.marathon-form-surface input[type="checkbox"] {
+  -webkit-text-fill-color: initial;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
 }
